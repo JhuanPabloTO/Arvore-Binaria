@@ -9,7 +9,7 @@ O código do produto é a chave da árvore, e os dados ficam salvos no **MySQL**
 |---|---|
 | `arvore.py` | A árvore: inserir, buscar, remover (3 casos), pré/em/pós-ordem, valor total e desenho |
 | `banco.py` | Conversa com o MySQL: cria a tabela, carrega, insere, altera e remove produtos |
-| `estoque.py` | A página web (Streamlit) |
+| `estoque.py` | O sistema web (Streamlit), com menu lateral e as telas Painel, Planilha, Árvore, Percursos e Código |
 | `config_db_exemplo.py` | Modelo da configuração do banco (copie para `config_db.py` e coloque a senha) |
 | `iniciar.bat` | Abre o sistema com dois cliques |
 | `roteiro.md` | Roteiro da apresentação |

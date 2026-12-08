@@ -9,18 +9,25 @@ Usei uma **Árvore Binária de Busca**, em que o código do produto é a chave."
 - Em cada passo, a busca descarta metade da árvore. Numa árvore equilibrada, isso é muito mais rápido que olhar um por um.
 - Código repetido é **recusado**: árvore de busca não tem chave duplicada.
 
-## 3. Demonstração na página
-1. **Mostrar o desenho**: a raiz é 50, à esquerda estão os menores e à direita os maiores.
-2. **Cadastrar** o código 65: mostrar que ele desce 50 → 70 → 60 e entra à direita do 60.
-3. **Buscar** o 40: o caminho é 50 → 30 → 40.
-4. **Percursos** (aba "Percursos"):
+## 3. Demonstração na página (menu lateral, uma tela por vez)
+1. **📊 Painel**: "este é o resumo: quantidade de produtos, unidades e o valor do estoque, calculado pela pós-ordem. O gráfico mostra o valor de cada produto."
+2. **📋 Planilha**: funciona como o Excel.
+   - Altere a quantidade de um produto, clique em **Salvar** e mostre o **Subtotal** e o **Total** recalculados.
+   - Inclua um produto na última linha (ex: código 65) e salve.
+   - Explique: "ao salvar, cada linha nova vira um `insert` na árvore e um `INSERT` no MySQL; cada linha apagada vira um `remover` e um `DELETE`."
+   - Tente salvar um código repetido: o sistema recusa, porque árvore de busca não tem chave duplicada.
+3. **🌳 Árvore**:
+   - **Buscar** o 65: o caminho 50 → 70 → 60 → 65 fica **vermelho**, com o número de passos.
+   - **Buscar** um código que não existe (ex: 99): mostra até onde a busca desceu antes de achar vazio.
+   - **Remover**, os 3 casos:
+     - **Folha** (ex: 20): só apaga.
+     - **Um filho** (ex: 60, que tem o 65 à direita): o filho sobe para o lugar dele.
+     - **Dois filhos** (ex: 50): copia o **sucessor** (o menor código da direita) para o lugar e apaga o sucessor lá embaixo.
+4. **🔁 Percursos**:
    - **Pré-ordem** (raiz, esquerda, direita): mostra a estrutura. Reinserindo nessa ordem, a árvore fica igual.
-   - **Em-ordem** (esquerda, raiz, direita): sai **ordenado** por código, como um relatório.
+   - **Em-ordem** (esquerda, raiz, direita): sai **ordenado** por código, como um relatório. É a ordem da Planilha.
    - **Pós-ordem** (esquerda, direita, raiz): calcula o **valor total**. Cada nó soma o valor dos filhos antes do seu.
-5. **Remover**, os 3 casos:
-   - **Folha** (ex: 20): só apaga.
-   - **Um filho** (ex: 60 depois de inserir o 65): o filho sobe para o lugar dele.
-   - **Dois filhos** (ex: 50): copia o **sucessor** (o menor código da direita) para o lugar e apaga o sucessor lá embaixo.
+5. **💻 Código**: mostre o `arvore.py` na própria página, principalmente `insert`, `buscar`, `removerRecursivo` e `valorTotal`.
 6. **Fechar e abrir de novo**: os dados continuam lá, porque estão no MySQL.
 
 ## 4. Como o MySQL entra (30 s)

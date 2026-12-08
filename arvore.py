@@ -80,6 +80,21 @@ class BinaryTree:
                 no = no.right         # só pode estar à direita: desce para a direita
         return None  # chegou em um lugar vazio: o código não existe na árvore
 
+    # Faz a mesma busca, mas guarda o CAMINHO percorrido (usado para pintar o caminho no desenho)
+    # Retorna (lista de códigos visitados, True/False se encontrou)
+    def caminhoBusca(self, codigo):
+        caminho = []    # lista dos códigos por onde a busca passou
+        no = self.root  # começa pela raiz
+        while no is not None:            # enquanto existir nó para olhar
+            caminho.append(no.codigo)    # anota que passou por este nó
+            if codigo == no.codigo:      # achou o código procurado
+                return caminho, True     # devolve o caminho e "encontrou"
+            elif codigo < no.codigo:     # código procurado é menor
+                no = no.left             # desce para a esquerda
+            else:                        # código procurado é maior
+                no = no.right            # desce para a direita
+        return caminho, False            # chegou em lugar vazio: devolve o caminho e "não encontrou"
+
     # Retorna o nó de MENOR código a partir de um nó (é o nó mais à esquerda)
     def menor(self, no):
         while no.left is not None:  # enquanto existir alguém à esquerda
@@ -169,23 +184,27 @@ class BinaryTree:
     # -------------------------------------------------------------------------
 
     # Monta o desenho percorrendo a árvore em PRÉ-ORDEM (desenha o pai antes dos filhos)
-    def desenho(self):
+    # "destaque" = lista de códigos que devem ficar vermelhos (o caminho de uma busca)
+    def desenho(self, destaque=()):
         linhas = ["digraph {", "node [shape=circle, style=filled, fillcolor=lightblue, fixedsize=true, width=1, fontsize=11];"]  # início do desenho (todos os círculos do mesmo tamanho)
-        self.desenharNo(self.root, linhas)  # desenha todos os nós a partir da raiz
-        linhas.append("}")                  # fim do desenho
-        return "\n".join(linhas)            # junta tudo em um texto só
+        self.desenharNo(self.root, linhas, destaque)  # desenha todos os nós a partir da raiz
+        linhas.append("}")                            # fim do desenho
+        return "\n".join(linhas)                      # junta tudo em um texto só
 
     # Desenha um nó e as ligações com os filhos dele
-    def desenharNo(self, no, linhas):
+    def desenharNo(self, no, linhas, destaque):
         if no is None:  # nó vazio: não desenha nada
             return      # sai da função
-        linhas.append(f'{no.codigo} [label="{no.codigo}\\n{no.nome}"];')  # desenha o nó com código e nome
+        cor = "salmon" if no.codigo in destaque else "lightblue"  # vermelho se está no caminho, azul se não
+        linhas.append(f'{no.codigo} [label="{no.codigo}\\n{no.nome}", fillcolor={cor}];')  # desenha o nó com código e nome
         # Liga o nó a cada filho. Filho vazio vira um ponto invisível para manter esquerda/direita no lugar
         for lado, filho in (("e", no.left), ("d", no.right)):  # olha o filho esquerdo ("e") e o direito ("d")
             if filho is not None:                              # se o filho existe
-                linhas.append(f"{no.codigo} -> {filho.codigo};")  # desenha a seta pai -> filho
+                noCaminho = no.codigo in destaque and filho.codigo in destaque  # a seta faz parte do caminho?
+                estilo = " [color=red, penwidth=3]" if noCaminho else ""        # seta grossa e vermelha se fizer
+                linhas.append(f"{no.codigo} -> {filho.codigo}{estilo};")        # desenha a seta pai -> filho
             elif no.left is not None or no.right is not None:  # se falta só um dos filhos
                 linhas.append(f'vazio{no.codigo}{lado} [style=invis];')     # cria um ponto invisível
                 linhas.append(f"{no.codigo} -> vazio{no.codigo}{lado} [style=invis];")  # seta invisível até ele
-        self.desenharNo(no.left, linhas)   # desenha a subárvore da esquerda
-        self.desenharNo(no.right, linhas)  # desenha a subárvore da direita
+        self.desenharNo(no.left, linhas, destaque)   # desenha a subárvore da esquerda
+        self.desenharNo(no.right, linhas, destaque)  # desenha a subárvore da direita
