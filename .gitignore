@@ -1,0 +1,5 @@
+# Arquivo com a senha do MySQL: nunca enviar para o GitHub
+config_db.py
+
+# Arquivos temporários que o Python cria sozinho
+__pycache__/
