@@ -170,7 +170,7 @@ class BinaryTree:
 
     # Monta o desenho percorrendo a árvore em PRÉ-ORDEM (desenha o pai antes dos filhos)
     def desenho(self):
-        linhas = ["digraph {", "node [shape=circle, style=filled, fillcolor=lightblue];"]  # início do desenho
+        linhas = ["digraph {", "node [shape=circle, style=filled, fillcolor=lightblue, fixedsize=true, width=1, fontsize=11];"]  # início do desenho (todos os círculos do mesmo tamanho)
         self.desenharNo(self.root, linhas)  # desenha todos os nós a partir da raiz
         linhas.append("}")                  # fim do desenho
         return "\n".join(linhas)            # junta tudo em um texto só

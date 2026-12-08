@@ -28,26 +28,23 @@ if "arvore" not in st.session_state:  # só entra aqui na PRIMEIRA vez que a pá
     try:                              # tenta falar com o MySQL
         banco.criarTabela()           # garante que o banco e a tabela existem
         if not banco.carregarProdutos():                      # se a tabela está vazia
-            for codigo, nome, quantidade, preco in EXEMPLOS:  # para cada produto de exemplo
-                banco.inserirProduto(codigo, nome, quantidade, preco)  # grava no banco
+            banco.inserirExemplos(EXEMPLOS)                   # grava os produtos de exemplo no banco
         arvore = BinaryTree()                                 # cria a árvore vazia
         for codigo, nome, quantidade, preco in banco.carregarProdutos():  # lê os produtos do banco
             arvore.insert(codigo, nome, quantidade, float(preco))        # insere cada um na árvore
         st.session_state["arvore"] = arvore                   # guarda a árvore na memória da página
     except Exception as erro:  # se der erro (MySQL desligado, senha errada, config_db.py faltando...)
-        st.error(f"Não foi possível conectar ao MySQL: {erro}")             # mostra o erro na tela
+        st.error(f"Erro ao acessar o MySQL: {erro}")                        # mostra o erro na tela
         st.info("Confira o arquivo config_db.py (host, porta, usuário e senha).")  # dica de solução
         st.stop()  # para a página aqui, sem tentar mostrar o resto
 
 arvore = st.session_state["arvore"]  # pega a árvore guardada para usar no resto da página
 
 # Se a última ação deixou uma mensagem guardada, mostra ela agora (e apaga com pop)
+# st.toast mostra um aviso flutuante no canto, sem empurrar a página (assim a aba aberta não muda)
 if "mensagem" in st.session_state:                       # existe mensagem guardada?
     tipo, texto = st.session_state.pop("mensagem")       # tira da memória: tipo ("ok"/"erro") e texto
-    if tipo == "ok":                                     # mensagem de sucesso
-        st.success(texto)                                # mostra em verde
-    else:                                                # mensagem de erro
-        st.error(texto)                                  # mostra em vermelho
+    st.toast(texto, icon="✅" if tipo == "ok" else "❌")  # ✅ para sucesso, ❌ para erro
 
 
 # Guarda a mensagem e recarrega a página, para o desenho já aparecer com a alteração

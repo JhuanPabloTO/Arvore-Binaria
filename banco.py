@@ -68,6 +68,19 @@ def inserirProduto(codigo, nome, quantidade, preco):
     conexao.close()   # fecha a conexão
 
 
+# Grava os produtos de exemplo. INSERT IGNORE pula os que já existem,
+# assim não dá erro se a página for aberta duas vezes ao mesmo tempo
+def inserirExemplos(exemplos):
+    conexao = conectar()  # conecta no banco do estoque
+    cursor = conexao.cursor()  # cria o cursor
+    cursor.executemany(
+        "INSERT IGNORE INTO produtos (codigo, nome, quantidade, preco) VALUES (%s, %s, %s, %s)",  # ignora repetidos
+        exemplos,  # lista com todos os produtos de exemplo (executemany = executa uma vez para cada um)
+    )
+    conexao.commit()  # confirma a gravação
+    conexao.close()   # fecha a conexão
+
+
 # Altera nome, quantidade e preço de um produto que já existe
 def atualizarProduto(codigo, nome, quantidade, preco):
     conexao = conectar()  # conecta no banco do estoque
